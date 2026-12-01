@@ -13,9 +13,12 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Daywise | Bangladesh Calendar 2027",
+  title: {
+    default: "Daywise | Plan with intention",
+    template: "%s | Daywise",
+  },
   description:
-    "Daywise brings Bangladesh's 2027 calendar, goals, and daily planning into one clear view.",
+    "Explore Bangladesh’s 2027 calendar today. Daywise is building a practical time-management advisor for goals, plans, and everyday progress.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

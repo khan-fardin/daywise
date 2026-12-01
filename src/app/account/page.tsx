@@ -17,7 +17,7 @@ export default async function AccountPage() {
       <p>You’re signed in as</p>
       <strong>{session.user.name || session.user.email}</strong>
       <span className="daywise-account-email">{session.user.email}</span>
-      <Link className="daywise-auth-submit" href="/">Return to your calendar <span aria-hidden="true">↗</span></Link>
+      <Link className="daywise-auth-submit" href="/2027">Explore the 2027 calendar <span aria-hidden="true">↗</span></Link>
     </section>
   </main>;
 }
