@@ -13,9 +13,9 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Boro Calendar | Make room for the whole year",
+  title: "Daywise | Bangladesh Calendar 2027",
   description:
-    "A year at a glance, made for real life. Meet the 2027 wall calendar by Boro Calendar, designed in Bangladesh.",
+    "Daywise brings Bangladesh's 2027 calendar, goals, and daily planning into one clear view.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
