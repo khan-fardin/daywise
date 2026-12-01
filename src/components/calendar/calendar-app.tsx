@@ -101,6 +101,7 @@ function Header({ locale, setLocale, active }: { locale: Locale; setLocale: (loc
       <nav className="daywise-nav" aria-label={locale === "bn" ? "প্রধান নেভিগেশন" : "Main navigation"}>
         <Link className={active === "year" ? "is-active" : ""} href="/">2027</Link>
         <span>{locale === "bn" ? "বাংলাদেশ" : "Bangladesh"}</span>
+        <Link href="/account">{locale === "bn" ? "অ্যাকাউন্ট" : "Account"}</Link>
       </nav>
       <button className="daywise-language" type="button" onClick={() => setLocale(locale === "en" ? "bn" : "en")} aria-label={locale === "en" ? "বাংলায় দেখুন" : "View in English"}>{locale === "en" ? "বাংলা" : "English"}<span>↗</span></button>
     </header>
