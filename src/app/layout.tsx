@@ -1,24 +1,44 @@
 import type { Metadata } from "next";
 import { DM_Sans, Fraunces } from "next/font/google";
+import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin"],
+  display: "swap",
 });
 
+const siteTitle = "Bangladesh 2027 Calendar | Daywise";
+const siteDescription = "Explore the Bangladesh 2027 government calendar by month and day, with holiday listings and practical planning guidance from Daywise.";
+
 export const metadata: Metadata = {
+  metadataBase: siteUrl,
   title: {
-    default: "Daywise | Plan with intention",
+    default: siteTitle,
     template: "%s | Daywise",
   },
-  description:
-    "Explore Bangladesh’s 2027 calendar today. Daywise is building a practical time-management advisor for goals, plans, and everyday progress.",
+  description: siteDescription,
+  openGraph: {
+    type: "website",
+    siteName: "Daywise",
+    locale: "en_BD",
+    title: siteTitle,
+    description: siteDescription,
+    ...(siteUrl ? { url: siteUrl } : {}),
+  },
+  twitter: {
+    card: "summary",
+    title: siteTitle,
+    description: siteDescription,
+  },
+  ...(siteUrl ? { alternates: { canonical: "/" } } : {}),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

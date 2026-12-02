@@ -17,7 +17,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-dm-sans), sans-serif; }
+body { margin: 0; overflow-x: clip; background: var(--paper); color: var(--ink); font-family: var(--font-dm-sans), sans-serif; }
 a { color: inherit; text-decoration: none; }
 button { color: inherit; font: inherit; }
 ::selection { background: var(--coral); color: var(--white); }
@@ -758,4 +758,220 @@ html { scroll-behavior: smooth; scroll-padding-top: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .daywise-nav, .daywise-reveal, .daywise-faq-answer, .daywise-faq-item > h2 > button > b { transition-duration: .01ms; }
+}
+
+/* Responsive touch targets and readable supporting copy. */
+.daywise-marketing-intro,
+.daywise-home-intro-copy > p,
+.daywise-home-cta > p:not(.daywise-eyebrow),
+.daywise-story-note p,
+.daywise-step-card p,
+.daywise-blog-card p,
+.daywise-contact-grid p,
+.daywise-faq-answer p,
+.daywise-article-body p,
+.daywise-description,
+.daywise-day-section p {
+  font-size: 16px;
+  line-height: 1.75;
+}
+.daywise-auth-intro { font-size: 16px; }
+.daywise-auth-form label { font-size: 14px; }
+.daywise-auth-field-error { font-size: 14px; }
+.daywise-auth-form input { min-height: 44px; font-size: 16px; }
+.daywise-auth-header > button,
+.daywise-auth-tabs button,
+.daywise-auth-switch,
+.daywise-auth-back { min-height: 44px; }
+.daywise-auth-back { display: inline-flex; align-items: center; }
+.daywise-text-link { min-height: 44px; display: inline-flex; align-items: center; }
+.daywise-month-pager a { min-height: 44px; display: inline-flex; align-items: center; }
+.daywise-footer > a { min-height: 44px; display: inline-flex; align-items: center; }
+.daywise-footer p { font-size: 12px; line-height: 1.6; }
+.daywise-mini { font-size: 9px; }
+.daywise-month-card-footer { font-size: 9px; }
+.hero-description,
+.daywise-calendar .hero-description { font-size: 16px; line-height: 1.75; }
+.daywise-calendar { overflow-x: clip; }
+
+@media (max-width: 1024px) {
+  .daywise-header > .daywise-brand { min-height: 44px; }
+  .daywise-menu-toggle,
+  .daywise-language { min-height: 44px; }
+  .daywise-menu-toggle { padding-inline: 12px; }
+  .daywise-language { padding-inline: 12px; }
+  .daywise-nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 4px; }
+  .daywise-nav { column-gap: 10px; row-gap: 2px; }
+}
+
+@media (max-width: 620px) {
+  .daywise-date-cell { min-height: 48px; }
+  .daywise-month-card-footer { flex-wrap: wrap; gap: 4px 8px; font-size: 9px; }
+  .daywise-footer { row-gap: 7px; }
+}
+
+@media (max-width: 359px) {
+  .daywise-calendar,
+  .daywise-auth,
+  .daywise-account { padding-right: 14px; padding-left: 14px; }
+  .daywise-header { column-gap: 7px; }
+  .daywise-nav { column-gap: 5px; }
+  .daywise-nav a { padding-right: 2px; padding-left: 2px; }
+  .daywise-mini { font-size: 8px; }
+  .daywise-calendar .hero { margin-right: -14px; margin-left: -14px; }
+}
+
+
+/* Accessible focus, text contrast, and readable calendar labels. */
+.daywise-skip-link {
+  position: fixed;
+  z-index: 1000;
+  top: 12px;
+  left: 12px;
+  padding: 12px 16px;
+  transform: translateY(calc(-100% - 20px));
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  transition: transform .18s ease;
+}
+.daywise-skip-link:focus { transform: translateY(0); }
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #a84735;
+  outline-offset: 3px;
+}
+.daywise-calendar a:focus-visible,
+.daywise-calendar button:focus-visible,
+.calendar-board .month:focus-visible,
+.daywise-auth-form input:focus-visible {
+  outline: 3px solid #a84735;
+  outline-offset: 3px;
+}
+.daywise-brand-mark { background: #a84735; }
+.daywise-nav { color: #566458; font-size: 12px; }
+.daywise-nav a:hover,
+.daywise-text-link:hover,
+.daywise-language:hover,
+.daywise-auth-header > button:hover,
+.daywise-auth-back:hover,
+.daywise-auth-switch:hover { color: #a84735; }
+.daywise-language { min-height: 44px; color: #566458; font-size: 12px; }
+.daywise-marketing-intro,
+.daywise-home-intro-copy > p,
+.daywise-home-cta > p:not(.daywise-eyebrow),
+.daywise-story-note p,
+.daywise-step-card p,
+.daywise-blog-card p,
+.daywise-contact-grid p,
+.daywise-faq-answer p,
+.daywise-article-body p,
+.daywise-description,
+.daywise-day-section p,
+.daywise-auth-intro,
+.daywise-auth-back,
+.daywise-auth-switch,
+.daywise-auth-account,
+.daywise-account-card > p:not(.daywise-eyebrow),
+.daywise-account-email { color: #566458; }
+.daywise-marketing-hero h1 i,
+.daywise-article h1 i,
+.daywise-calendar h1 em,
+.daywise-calendar h2 em,
+.daywise-faq-item > h2 > button > span:first-child,
+.daywise-faq-item > h2 > button > b { color: #a84735; }
+.daywise-date-cell.general .daywise-date-number,
+.daywise-date-cell.executive .daywise-date-number { color: #a84735; }
+.daywise-mini { font-size: 10px; color: #566458; }
+.daywise-mini .daywise-mini-weekend { color: #626a62; }
+.daywise-mini .daywise-mini-holiday::before { background: #a84735; }
+.daywise-month-card-footer { color: #626a62; font-size: 11px; }
+.daywise-calendar .day-of-week,
+.daywise-calendar .day-label { color: #566458; }
+.daywise-auth-form label { color: #566458; }
+.daywise-auth-form input:focus { outline: 3px solid #a84735; outline-offset: 2px; }
+.daywise-auth-field-error,
+.daywise-auth-error { color: #873a2d; }
+.daywise-auth-switch { font-size: 14px; }
+.daywise-auth-tabs button { color: #566458; }
+.daywise-auth-footer { color: #626a62; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .daywise-skip-link { transition: none; }
+}
+
+.daywise-footer { color: #566458; font-size: 12px; letter-spacing: .3px; }
+.daywise-footer > a { font-size: 12px; }
+@media (max-width: 620px) {
+  .daywise-footer > span { font-size: 10px; }
+}
+
+/* A compact year selector keeps calendar navigation visible without changing the year hero. */
+.daywise-year-switch { margin: 28px 0 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+.daywise-year-switch a { min-width: 56px; min-height: 44px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); color: #566458; font-size: 13px; transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
+.daywise-year-switch a:hover, .daywise-year-switch a[aria-current="page"] { border-color: #425c4d; background: #425c4d; color: #fffdf8; }
+.daywise-planning-link { margin-top: 18px; }
+/* Keep holiday markers circular at every month-card width. */
+.daywise-mini .daywise-mini-holiday::before { width: 1.65em; height: 1.65em; inset: 50% auto auto 50%; transform: translate(-50%, -50%); border-radius: 50%; aspect-ratio: 1; }
+
+
+/* Local-first goal planner */
+.daywise-plan-hero { max-width: 1160px; margin: 0 auto; padding: 58px 7% 42px; border-bottom: 1px solid var(--line); }
+.daywise-plan-hero h1 { max-width: 760px; margin: 19px 0 14px; font-family: var(--font-fraunces), Georgia, serif; font-size: clamp(42px, 6vw, 70px); font-weight: 400; line-height: 1.05; letter-spacing: -1.8px; }
+.daywise-plan-intro { max-width: 690px; margin: 0; color: #566458; font-size: 17px; line-height: 1.75; }
+.daywise-plan-content { max-width: 1160px; margin: 0 auto; padding: 30px 7% 55px; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; gap: 28px; }
+.daywise-plan-privacy { grid-column: 1 / -1; padding: 16px 19px; display: flex; gap: 13px; background: #eeece3; color: #425c4d; }
+.daywise-plan-privacy > span { color: #a84735; font-size: 22px; }
+.daywise-plan-privacy strong { font-size: 14px; }
+.daywise-plan-privacy p { margin: 4px 0 0; color: #566458; font-size: 14px; line-height: 1.65; }
+.daywise-plan-form { padding: 22px; display: grid; gap: 15px; background: var(--white); border: 1px solid rgba(32,42,37,.13); }
+.daywise-plan-form > .daywise-eyebrow { margin: 0; }
+.daywise-plan-form label { display: grid; gap: 7px; color: #566458; font-size: 14px; font-weight: 600; }
+.daywise-plan-form input, .daywise-plan-form textarea, .daywise-plan-form select, .daywise-plan-action-form input { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #c9cdc1; border-radius: 0; background: #fffdf8; color: var(--ink); font: inherit; font-size: 16px; }
+.daywise-plan-form textarea { resize: vertical; }
+.daywise-plan-form .button { min-height: 46px; justify-content: space-between; }
+.daywise-plan-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.daywise-plan-error { color: #873a2d; font-size: 14px; }
+.daywise-plan-goals { min-width: 0; }
+.daywise-plan-goals .daywise-section-heading { align-items: end; }
+.daywise-plan-goals .daywise-section-heading h2 { font-size: clamp(34px, 4vw, 48px); }
+.daywise-plan-save { max-width: 200px; color: #425c4d; font-size: 12px; text-align: right; }
+.daywise-plan-empty { padding: 24px; border: 1px dashed #aab3a6; color: #566458; font-size: 15px; line-height: 1.7; }
+.daywise-plan-goal-list { display: grid; gap: 14px; }
+.daywise-plan-goal { min-width: 0; padding: 20px; background: var(--white); border: 1px solid rgba(32,42,37,.13); }
+.daywise-plan-goal-heading { display: flex; justify-content: space-between; gap: 12px; }
+.daywise-plan-goal-heading h3 { margin: 8px 0 0; overflow-wrap: anywhere; color: #344a3c; font-family: var(--font-fraunces), Georgia, serif; font-size: 24px; font-weight: 400; }
+.daywise-plan-remove { min-height: 44px; align-self: start; padding: 0 8px; border: 0; background: transparent; color: #873a2d; font-size: 12px; text-decoration: underline; cursor: pointer; }
+.daywise-plan-outcome { color: #566458; font-size: 15px; line-height: 1.65; overflow-wrap: anywhere; }
+.daywise-plan-action-form { margin-top: 17px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.daywise-plan-action-form .button { min-height: 46px; padding: 0 14px; }
+.daywise-plan-actions { margin: 15px 0 0; padding: 0; list-style: none; }
+.daywise-plan-actions li { border-top: 1px solid #e3e2d9; }
+.daywise-plan-actions label { min-height: 48px; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 9px; color: #344a3c; font-size: 15px; cursor: pointer; }
+.daywise-plan-actions input { width: 18px; height: 18px; accent-color: #425c4d; }
+.daywise-plan-actions span { overflow-wrap: anywhere; }
+.daywise-plan-actions small { color: #566458; font-size: 12px; }
+.daywise-plan-actions .is-done span { color: #68736a; text-decoration: line-through; }
+.daywise-plan-guide { grid-column: 1 / -1; padding: 23px; display: flex; align-items: end; justify-content: space-between; gap: 28px; background: #eeece3; }
+.daywise-plan-guide h2 { max-width: 610px; margin: 10px 0; color: var(--ink); font-family: var(--font-fraunces), Georgia, serif; font-size: clamp(27px, 4vw, 42px); font-weight: 400; line-height: 1.15; }
+.daywise-plan-guide p:not(.daywise-eyebrow) { max-width: 650px; margin: 0; color: #566458; font-size: 15px; line-height: 1.7; }
+.daywise-plan-guide .daywise-text-link { flex: 0 0 auto; margin: 0; }
+.daywise-plan-footnote { max-width: 1160px; margin: -35px auto 30px; padding: 0 7%; color: #566458; font-size: 12px; }
+.daywise-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.daywise-plan-page .daywise-footer p { overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  .daywise-plan-content { grid-template-columns: minmax(0, 1fr); }
+  .daywise-plan-guide { align-items: start; flex-direction: column; }
+  .daywise-plan-guide .daywise-text-link { flex-wrap: wrap; }
+}
+@media (max-width: 480px) {
+  .daywise-plan-hero { padding: 40px 20px 30px; }
+  .daywise-plan-content { padding: 22px 20px 45px; gap: 18px; }
+  .daywise-plan-fields { grid-template-columns: minmax(0, 1fr); }
+  .daywise-plan-action-form { grid-template-columns: minmax(0, 1fr); }
+  .daywise-plan-action-form .button { justify-content: center; }
+  .daywise-plan-goal { padding: 15px; }
+  .daywise-plan-save { font-size: 11px; }
+  .daywise-plan-footnote { margin-top: -25px; padding: 0 20px; }
 }

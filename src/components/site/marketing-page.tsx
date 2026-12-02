@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useSyncExternalStore } from "react";
-import { Header, SiteFooter, type Locale } from "@/components/calendar/calendar-app";
+import { Header, SiteFooter, SkipLink, type Locale } from "@/components/calendar/calendar-app";
 import FaqAccordion from "@/components/site/faq-accordion";
 import Reveal from "@/components/site/reveal";
 
@@ -86,12 +86,35 @@ const posts = [
       ],
     },
   },
+  {
+    slug: "eisenhower-matrix",
+    en: {
+      title: "Use the Eisenhower Matrix to choose your next task",
+      excerpt: "Sort work by urgency and importance, then protect time for the work that supports your longer-term goals.",
+      paragraphs: [
+        "The Eisenhower Matrix is a practical way to review a task list. It asks two separate questions: does this need attention soon, and does it meaningfully support an important responsibility or goal? Treat it as a decision aid, not a scientific score or a rule that decides for you.",
+        "Important and urgent work needs a timely response. Important work that is not urgent often deserves a place on the calendar before a deadline makes it urgent. Urgent work that is less important may be delegated when that is realistic and appropriate. Work that is neither can be reduced, postponed, or removed.",
+        "Start by writing down the tasks competing for your attention. Place each one in a quadrant, check whether your judgment matches your responsibilities, and choose one important, non-urgent action to schedule this week. Revisit the list when circumstances change.",
+        "The matrix cannot create more capacity or resolve every competing demand. Use it alongside a realistic view of your commitments, available time, and need for rest. Your priorities and context remain yours to define.",
+      ],
+    },
+    bn: {
+      title: "পরবর্তী কাজ বাছতে আইজেনহাওয়ার ম্যাট্রিক্স ব্যবহার করুন",
+      excerpt: "জরুরি ও গুরুত্বপূর্ণ কাজ আলাদা করুন, তারপর দীর্ঘমেয়াদি লক্ষ্যে সহায়তা করে এমন কাজের জন্য সময় রাখুন।",
+      paragraphs: [
+        "আইজেনহাওয়ার ম্যাট্রিক্স কাজের তালিকা পর্যালোচনার একটি ব্যবহারিক পদ্ধতি। এটি দুটি আলাদা প্রশ্ন করে: কাজটি কি দ্রুত করা দরকার, আর এটি কি গুরুত্বপূর্ণ দায়িত্ব বা লক্ষ্যে অর্থবহ অগ্রগতি আনে? একে সিদ্ধান্তের সহায়ক হিসেবে দেখুন—বৈজ্ঞানিক স্কোর বা আপনার হয়ে সিদ্ধান্ত নেওয়ার নিয়ম হিসেবে নয়।",
+        "গুরুত্বপূর্ণ ও জরুরি কাজ সময়মতো করুন। গুরুত্বপূর্ণ কিন্তু জরুরি নয়—এমন কাজ সময়সূচিতে আগেই রাখুন, যাতে শেষ সময়ের চাপে তা জরুরি না হয়ে ওঠে। জরুরি কিন্তু তুলনামূলক কম গুরুত্বপূর্ণ কাজ বাস্তবসম্মত ও উপযুক্ত হলে অন্যকে দেওয়া যায়। কোনোটিই গুরুত্বপূর্ণ বা জরুরি না হলে কাজটি কমানো, পিছিয়ে দেওয়া বা বাদ দেওয়া যায়।",
+        "মনোযোগ দাবি করা কাজগুলো লিখে শুরু করুন। প্রতিটি কাজকে একটি বিভাগে রাখুন, আপনার দায়িত্বের সঙ্গে সিদ্ধান্ত মিলিয়ে দেখুন, তারপর এই সপ্তাহে গুরুত্বপূর্ণ কিন্তু জরুরি নয় এমন একটি কাজের সময় ঠিক করুন। পরিস্থিতি বদলালে তালিকাটিও পর্যালোচনা করুন।",
+        "এই ম্যাট্রিক্স সময় বা সামর্থ্য বাড়াতে পারে না, আর প্রতিটি দ্বন্দ্বের সমাধানও নয়। বাস্তব দায়িত্ব, হাতে থাকা সময় এবং বিশ্রামের প্রয়োজনের সঙ্গে মিলিয়ে এটি ব্যবহার করুন। কোনটি আপনার কাছে গুরুত্বপূর্ণ, সেই সিদ্ধান্ত আপনারই।",
+      ],
+    },
+  },
 ];
 
 const faq = {
   en: [
     ["What is Daywise?", "Daywise is a time-management advisor in development. Its aim is to help people understand their time, connect goals to practical actions, and adapt plans through reflection."],
-    ["What can I use today?", "The Bangladesh 2027 calendar is available now, including month and day views and a listing of government holidays. Goal planning and review tools are still being developed."],
+    ["What can I use today?", "Browse the 2026 and 2027 Bangladesh calendars, then create long-term goals and next actions in a private browser-only plan. The Eisenhower Matrix guide can help you choose what to do next."],
     ["Are the 2027 holiday dates final?", "The calendar follows the Ministry of Public Administration notice dated 5 November 2026. Dates that depend on moon sighting remain subject to confirmation."],
     ["Who is Daywise for?", "It is being designed for people with different routines and responsibilities, including students, professionals, job seekers, freelancers, and people building personal projects."],
     ["Does Daywise make a schedule for me?", "The product direction is to help you build and revise a plan around your goals and available time. Recommendations should remain editable and under your control."],
@@ -100,7 +123,7 @@ const faq = {
   ],
   bn: [
     ["Daywise কী?", "Daywise তৈরি হচ্ছে একটি সময়-পরিকল্পনা সহায়ক হিসেবে। সময়ের ব্যবহার বুঝতে, লক্ষ্যকে বাস্তব কাজে যুক্ত করতে এবং পর্যালোচনার মাধ্যমে পরিকল্পনা মানিয়ে নিতে এটি সাহায্য করবে।"],
-    ["এখন কী ব্যবহার করা যাবে?", "বাংলাদেশের ২০২৭ সালের ক্যালেন্ডারে মাস ও দিনের পাতা এবং সরকারি ছুটির তালিকা এখন দেখা যাবে। লক্ষ্য পরিকল্পনা ও পর্যালোচনার টুলগুলো এখনও তৈরি হচ্ছে।"],
+    ["এখন কী ব্যবহার করা যাবে?", "বাংলাদেশের ২০২৬ ও ২০২৭ সালের ক্যালেন্ডার দেখুন, তারপর ব্রাউজারে ব্যক্তিগতভাবে দীর্ঘমেয়াদি লক্ষ্য ও পরবর্তী কাজ লিখুন। কোন কাজ আগে করবেন তা বাছতে আইজেনহাওয়ার ম্যাট্রিক্স গাইডটি পড়তে পারেন।"],
     ["২০২৭ সালের ছুটির তারিখগুলো কি চূড়ান্ত?", "ক্যালেন্ডারটি ৫ নভেম্বর ২০২৬ তারিখের জনপ্রশাসন মন্ত্রণালয়ের প্রজ্ঞাপন অনুসরণ করে। চাঁদ দেখার ওপর নির্ভরশীল তারিখ নিশ্চিত হওয়া সাপেক্ষ।"],
     ["Daywise কার জন্য?", "শিক্ষার্থী, পেশাজীবী, চাকরিপ্রার্থী, ফ্রিল্যান্সার এবং ব্যক্তিগত প্রকল্পে কাজ করা মানুষসহ বিভিন্ন রুটিন ও দায়িত্বের মানুষের জন্য এটি তৈরি হচ্ছে।"],
     ["Daywise কি আমার জন্য সময়সূচি বানাবে?", "পণ্যের লক্ষ্য হলো আপনার লক্ষ্য ও হাতে থাকা সময় অনুযায়ী পরিকল্পনা তৈরি ও পরিমার্জনে সাহায্য করা। যেকোনো পরামর্শ সম্পাদনাযোগ্য থাকবে এবং সিদ্ধান্ত আপনারই হবে।"],
@@ -176,14 +199,17 @@ export default function MarketingPage({ page }: { page: PageId }) {
   };
   useEffect(() => { document.documentElement.lang = locale; }, [locale]);
   const isBn = locale === "bn";
-  return <main className={`daywise-calendar ${isBn ? "daywise-bangla" : ""}`}>
+  return <div className={`daywise-calendar ${isBn ? "daywise-bangla" : ""}`}>
+    <SkipLink locale={locale} />
     <Header locale={locale} setLocale={setLocale} active={page} />
-    {page === "about" || page === "how" ? <StoryPage page={page} locale={locale} /> : null}
-    {page === "contact" ? <ContactPage locale={locale} /> : null}
-    {page === "faq" ? <FaqPage locale={locale} /> : null}
-    {page === "blog" ? <BlogPage locale={locale} /> : null}
+    <main id="main-content">
+      {page === "about" || page === "how" ? <StoryPage page={page} locale={locale} /> : null}
+      {page === "contact" ? <ContactPage locale={locale} /> : null}
+      {page === "faq" ? <FaqPage locale={locale} /> : null}
+      {page === "blog" ? <BlogPage locale={locale} /> : null}
+    </main>
     <SiteFooter locale={locale} />
-  </main>;
+  </div>;
 }
 
 function StoryPage({ page, locale }: { page: "about" | "how"; locale: Locale }) {
@@ -253,17 +279,18 @@ export function BlogArticlePage({ slug }: { slug: string }) {
   const post = posts.find((entry) => entry.slug === slug);
   if (!post) return null;
   const article = post[locale];
-  return <main className={`daywise-calendar ${isBn ? "daywise-bangla" : ""}`}>
+  return <div className={`daywise-calendar ${isBn ? "daywise-bangla" : ""}`}>
+    <SkipLink locale={locale} />
     <Header locale={locale} setLocale={setLocale} active="blog" />
-    <Reveal><article className="daywise-article">
+    <main id="main-content"><Reveal><article className="daywise-article">
       <Link className="daywise-text-link daywise-article-back" href="/blog">{isBn ? "সব লেখা" : "All journal notes"}<span>↗</span></Link>
       <p className="daywise-eyebrow"><span>DAYWISE</span>{isBn ? "পরিকল্পনার নোট" : "PLANNING NOTES"}</p>
       <h1>{article.title}<i>.</i></h1>
       <p className="daywise-article-intro">{article.excerpt}</p>
       <div className="daywise-article-body">{article.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-      <div className="daywise-article-cta"><p>{isBn ? "সামনের বছরটি এক নজরে দেখুন।" : "Start with the year ahead."}</p><Link className="button button-dark" href="/2027">{isBn ? "২০২৭ সালের ক্যালেন্ডার" : "Explore the 2027 calendar"}<span aria-hidden="true">↗</span></Link></div>
-    </article></Reveal>
+      <div className="daywise-article-cta"><p>{isBn ? "সামনের বছরটি এক নজরে দেখুন।" : "Start with the year ahead."}</p><Link className="button button-dark" href="/2027">{isBn ? "২০২৭ সালের ক্যালেন্ডার" : "Explore the 2027 calendar"}<span aria-hidden="true">↗</span></Link><Link className="daywise-text-link" href="/plan">{isBn ? "লক্ষ্য ও পরবর্তী কাজ লিখুন" : "Turn this into a goal and next action"}<span aria-hidden="true">↗</span></Link></div>
+    </article></Reveal></main>
     <SiteFooter locale={locale} />
-  </main>;
+  </div>;
 }
 

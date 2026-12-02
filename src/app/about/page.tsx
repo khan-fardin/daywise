@@ -1,10 +1,7 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import MarketingPage from "@/components/site/marketing-page";
 
-export const metadata: Metadata = {
-  title: "About | Plan for real life",
-  description: "Learn about Daywise’s approach to time awareness, realistic goals, and adaptable plans.",
-};
+export const metadata = createPageMetadata({ title: 'About Daywise', description: 'Learn how Daywise connects long-term goals with realistic plans that adapt to everyday life.', path: "/about" });
 
 export default function AboutPage() {
   return <MarketingPage page="about" />;

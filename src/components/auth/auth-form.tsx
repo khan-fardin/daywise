@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useEffect, useState, useSyncExternalStore, type FormEvent, type KeyboardEvent } from "react";
 import { authClient } from "@/lib/auth/client";
 
 type Locale = "en" | "bn";
@@ -66,6 +66,14 @@ export default function AuthForm() {
     window.dispatchEvent(new Event("daywise-locale-change"));
   }
 
+  function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const nextMode = event.key === "Home" ? "signup" : event.key === "End" ? "signin" : event.key === "ArrowRight" ? (mode === "signup" ? "signin" : "signup") : (mode === "signin" ? "signup" : "signin");
+    setMode(nextMode);
+    document.getElementById(`daywise-${nextMode}-tab`)?.focus();
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const errors: typeof fieldErrors = {};
@@ -94,22 +102,24 @@ export default function AuthForm() {
     }
   }
 
-  return <main className={`daywise-auth ${locale === "bn" ? "daywise-bangla" : ""}`}>
+  return <div className={`daywise-auth ${locale === "bn" ? "daywise-bangla" : ""}`}>
+    <a className="daywise-skip-link" href="#main-content">{locale === "bn" ? "মূল বিষয়ে যান" : "Skip to content"}</a>
     <header className="daywise-auth-header">
       <Link href="/" className="daywise-auth-brand"><span className="daywise-brand-mark">d.</span> DAYWISE</Link>
       <button type="button" onClick={toggleLocale}>{t.language}</button>
     </header>
-    <section className="daywise-auth-card">
+    <main className="daywise-auth-card" id="main-content">
       <Link className="daywise-auth-back" href="/">← {t.back}</Link>
       <p className="daywise-eyebrow"><span>DAYWISE</span> · 2027</p>
       <h1>{t.welcome}</h1>
       <p className="daywise-auth-intro">{t.intro}</p>
       <div className="daywise-auth-tabs" role="tablist" aria-label={locale === "bn" ? "অ্যাকাউন্ট" : "Account access"}>
-        <button type="button" role="tab" aria-selected={mode === "signup"} className={mode === "signup" ? "active" : ""} onClick={() => { setMode("signup"); setError(""); setSuccess(""); setFieldErrors({}); }}>{t.signup}</button>
-        <button type="button" role="tab" aria-selected={mode === "signin"} className={mode === "signin" ? "active" : ""} onClick={() => { setMode("signin"); setError(""); setSuccess(""); setFieldErrors({}); }}>{t.signin}</button>
+        <button id="daywise-signup-tab" type="button" role="tab" aria-controls="daywise-auth-panel" aria-selected={mode === "signup"} tabIndex={mode === "signup" ? 0 : -1} className={mode === "signup" ? "active" : ""} onKeyDown={handleTabKeyDown} onClick={() => { setMode("signup"); setError(""); setSuccess(""); setFieldErrors({}); }}>{t.signup}</button>
+        <button id="daywise-signin-tab" type="button" role="tab" aria-controls="daywise-auth-panel" aria-selected={mode === "signin"} tabIndex={mode === "signin" ? 0 : -1} className={mode === "signin" ? "active" : ""} onKeyDown={handleTabKeyDown} onClick={() => { setMode("signin"); setError(""); setSuccess(""); setFieldErrors({}); }}>{t.signin}</button>
       </div>
+      <div id="daywise-auth-panel" role="tabpanel" aria-labelledby={`daywise-${mode}-tab`}>
       <h2>{mode === "signup" ? t.create : t.enter}</h2>
-      <form className="daywise-auth-form" onSubmit={submit}>
+      <form className="daywise-auth-form" onSubmit={submit} noValidate>
         {mode === "signup" && <label>{t.name}<input autoComplete="name" name="name" required maxLength={80} value={name} aria-invalid={Boolean(fieldErrors.name)} aria-describedby={fieldErrors.name ? "daywise-name-error" : undefined} onChange={(event) => { setName(event.target.value); setFieldErrors((current) => ({ ...current, name: undefined })); }} />{fieldErrors.name && <span className="daywise-auth-field-error" id="daywise-name-error">{fieldErrors.name}</span>}</label>}
         <label>{t.email}<input autoComplete="email" name="email" type="email" required maxLength={254} value={email} aria-invalid={Boolean(fieldErrors.email)} aria-describedby={fieldErrors.email ? "daywise-email-error" : undefined} onChange={(event) => { setEmail(event.target.value); setFieldErrors((current) => ({ ...current, email: undefined })); }} />{fieldErrors.email && <span className="daywise-auth-field-error" id="daywise-email-error">{fieldErrors.email}</span>}</label>
         <label>{t.password}<input autoComplete={mode === "signup" ? "new-password" : "current-password"} name="password" type="password" required minLength={8} value={password} aria-invalid={Boolean(fieldErrors.password)} aria-describedby={fieldErrors.password ? "daywise-password-error" : undefined} onChange={(event) => { setPassword(event.target.value); setFieldErrors((current) => ({ ...current, password: undefined })); }} />{fieldErrors.password && <span className="daywise-auth-field-error" id="daywise-password-error">{fieldErrors.password}</span>}</label>
@@ -119,7 +129,8 @@ export default function AuthForm() {
       </form>
       {success && <Link className="daywise-auth-account" href="/account">{t.account} ↗</Link>}
       <button className="daywise-auth-switch" type="button" onClick={() => { setMode(mode === "signup" ? "signin" : "signup"); setError(""); setSuccess(""); setFieldErrors({}); }}>{mode === "signup" ? t.switchSignin : t.switchSignup}</button>
-    </section>
+      </div>
+    </main>
     <footer className="daywise-auth-footer">DAYWISE · PLAN ONE DAY AT A TIME</footer>
-  </main>;
+  </div>;
 }

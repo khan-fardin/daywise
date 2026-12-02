@@ -1,11 +1,8 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import CalendarApp from "../../components/calendar/calendar-app";
 
-export const metadata: Metadata = {
-  title: "2027 months | Government calendar",
-  description: "Browse the Bangladesh 2027 calendar by month, including listed government holidays and daily views.",
-};
+export const metadata = createPageMetadata({ title: 'Bangladesh 2027 Calendar', description: 'Explore the Bangladesh government calendar for 2027 by month, with public holidays, weekends, and links to each day.', path: "/2027" });
 
 export default function MonthsPage() {
-  return <CalendarApp view={{ type: "months" }} />;
+  return <CalendarApp view={{ type: "months", year: 2027 }} />;
 }
