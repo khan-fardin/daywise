@@ -1,5 +1,25 @@
 # Decision log
 
+## 2026-12-18 — A Big Calendar and the first planning hierarchy
+
+### Verified repository state
+
+- The public product name is A Big Calendar. Existing `daywise-*` CSS names and browser storage keys remain internal identifiers so saved browser plans continue to load.
+- Neon Auth supports account sign-in, and Neon Postgres is connected. The account page authenticates a user but does not yet store or sync planning data.
+- The plan page stores data in browser `localStorage`.
+
+### Implemented in this slice
+
+- Replaced visible Daywise branding with A Big Calendar across site content, account/auth pages, and metadata.
+- Started the planning hierarchy: a big goal can contain monthly or weekly milestones, each with date-specific actions.
+- Preserved legacy browser-saved goals and their existing actions while adding milestone support.
+
+### Persistence decision
+
+- Keep planning useful without an account and save locally first.
+- Account sync is opt-in. The first sync must merge the browser plan with the account plan deliberately; later changes can sync automatically across devices.
+- Cloud sync and reminders are not implemented yet. Do not imply that account sign-in currently syncs plans.
+
 ## 2026-11-28 — Repository audit and first planning slice
 
 ### Verified repository state
@@ -8,7 +28,7 @@
 - React 19.3.0 and TypeScript 5.
 - Styling uses the existing global stylesheet, custom CSS, and Tailwind CSS 4.
 - The repository has one application page and no authentication, database, ORM, API, or calendar integration dependencies.
-- The existing page provides a complete visual foundation: a calendar preview, responsive layout, and English/Bangla language toggle. The product is branded Daywise.
+- The existing page provides a complete visual foundation: a calendar preview, responsive layout, and English/Bangla language toggle. The product is branded A Big Calendar.
 
 ### Implemented
 

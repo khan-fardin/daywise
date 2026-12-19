@@ -113,31 +113,31 @@ const posts = [
 
 const faq = {
   en: [
-    ["What is Daywise?", "Daywise is a time-management advisor in development. Its aim is to help people understand their time, connect goals to practical actions, and adapt plans through reflection."],
-    ["What can I use today?", "Browse the 2026 and 2027 Bangladesh calendars, then create long-term goals and next actions in a private browser-only plan. The Eisenhower Matrix guide can help you choose what to do next."],
+    ["What is A Big Calendar?", "A Big Calendar is a time-management advisor in development. Its aim is to help people understand their time, connect goals to practical actions, and adapt plans through reflection."],
+    ["What can I use today?", "Browse the 2026 and 2027 Bangladesh calendars, then create long-term goals and next actions in a private plan. It saves in your browser first and syncs to your account when you sign in. The Eisenhower Matrix guide can help you choose what to do next."],
     ["Are the 2027 holiday dates final?", "The calendar follows the Ministry of Public Administration notice dated 5 November 2026. Dates that depend on moon sighting remain subject to confirmation."],
-    ["Who is Daywise for?", "It is being designed for people with different routines and responsibilities, including students, professionals, job seekers, freelancers, and people building personal projects."],
-    ["Does Daywise make a schedule for me?", "The product direction is to help you build and revise a plan around your goals and available time. Recommendations should remain editable and under your control."],
-    ["How much does Daywise cost?", "No paid plans or prices are published at this stage. Any future pricing will be shown clearly before a paid feature is offered."],
-    ["Can I use Daywise in Bangla?", "Yes. Use the language control in the site header to switch between English and Bangla."],
+    ["Who is A Big Calendar for?", "It is being designed for people with different routines and responsibilities, including students, professionals, job seekers, freelancers, and people building personal projects."],
+    ["Does A Big Calendar make a schedule for me?", "The product direction is to help you build and revise a plan around your goals and available time. Recommendations should remain editable and under your control."],
+    ["How much does A Big Calendar cost?", "No paid plans or prices are published at this stage. Any future pricing will be shown clearly before a paid feature is offered."],
+    ["Can I use A Big Calendar in Bangla?", "Yes. Use the language control in the site header to switch between English and Bangla."],
   ],
   bn: [
-    ["Daywise কী?", "Daywise তৈরি হচ্ছে একটি সময়-পরিকল্পনা সহায়ক হিসেবে। সময়ের ব্যবহার বুঝতে, লক্ষ্যকে বাস্তব কাজে যুক্ত করতে এবং পর্যালোচনার মাধ্যমে পরিকল্পনা মানিয়ে নিতে এটি সাহায্য করবে।"],
-    ["এখন কী ব্যবহার করা যাবে?", "বাংলাদেশের ২০২৬ ও ২০২৭ সালের ক্যালেন্ডার দেখুন, তারপর ব্রাউজারে ব্যক্তিগতভাবে দীর্ঘমেয়াদি লক্ষ্য ও পরবর্তী কাজ লিখুন। কোন কাজ আগে করবেন তা বাছতে আইজেনহাওয়ার ম্যাট্রিক্স গাইডটি পড়তে পারেন।"],
+    ["A Big Calendar কী?", "A Big Calendar তৈরি হচ্ছে একটি সময়-পরিকল্পনা সহায়ক হিসেবে। সময়ের ব্যবহার বুঝতে, লক্ষ্যকে বাস্তব কাজে যুক্ত করতে এবং পর্যালোচনার মাধ্যমে পরিকল্পনা মানিয়ে নিতে এটি সাহায্য করবে।"],
+    ["এখন কী ব্যবহার করা যাবে?", "বাংলাদেশের ২০২৬ ও ২০২৭ সালের ক্যালেন্ডার দেখুন, তারপর দীর্ঘমেয়াদি লক্ষ্য ও পরবর্তী কাজ লিখুন। পরিকল্পনা প্রথমে ব্রাউজারে সংরক্ষিত হয়; সাইন ইন করলে অ্যাকাউন্টে সিঙ্ক হয়। কোন কাজ আগে করবেন তা বাছতে আইজেনহাওয়ার ম্যাট্রিক্স গাইডটি পড়তে পারেন।"],
     ["২০২৭ সালের ছুটির তারিখগুলো কি চূড়ান্ত?", "ক্যালেন্ডারটি ৫ নভেম্বর ২০২৬ তারিখের জনপ্রশাসন মন্ত্রণালয়ের প্রজ্ঞাপন অনুসরণ করে। চাঁদ দেখার ওপর নির্ভরশীল তারিখ নিশ্চিত হওয়া সাপেক্ষ।"],
-    ["Daywise কার জন্য?", "শিক্ষার্থী, পেশাজীবী, চাকরিপ্রার্থী, ফ্রিল্যান্সার এবং ব্যক্তিগত প্রকল্পে কাজ করা মানুষসহ বিভিন্ন রুটিন ও দায়িত্বের মানুষের জন্য এটি তৈরি হচ্ছে।"],
-    ["Daywise কি আমার জন্য সময়সূচি বানাবে?", "পণ্যের লক্ষ্য হলো আপনার লক্ষ্য ও হাতে থাকা সময় অনুযায়ী পরিকল্পনা তৈরি ও পরিমার্জনে সাহায্য করা। যেকোনো পরামর্শ সম্পাদনাযোগ্য থাকবে এবং সিদ্ধান্ত আপনারই হবে।"],
-    ["Daywise ব্যবহার করতে কত খরচ?", "এই পর্যায়ে কোনো মূল্যযুক্ত প্যাকেজ বা দাম প্রকাশ করা হয়নি। ভবিষ্যতে কোনো সুবিধার জন্য মূল্য নেওয়া হলে তা আগে স্পষ্টভাবে জানানো হবে।"],
-    ["Daywise কি বাংলায় ব্যবহার করা যাবে?", "হ্যাঁ। সাইটের হেডারের ভাষা নিয়ন্ত্রণ থেকে বাংলা ও ইংরেজির মধ্যে বদলাতে পারবেন।"],
+    ["A Big Calendar কার জন্য?", "শিক্ষার্থী, পেশাজীবী, চাকরিপ্রার্থী, ফ্রিল্যান্সার এবং ব্যক্তিগত প্রকল্পে কাজ করা মানুষসহ বিভিন্ন রুটিন ও দায়িত্বের মানুষের জন্য এটি তৈরি হচ্ছে।"],
+    ["A Big Calendar কি আমার জন্য সময়সূচি বানাবে?", "পণ্যের লক্ষ্য হলো আপনার লক্ষ্য ও হাতে থাকা সময় অনুযায়ী পরিকল্পনা তৈরি ও পরিমার্জনে সাহায্য করা। যেকোনো পরামর্শ সম্পাদনাযোগ্য থাকবে এবং সিদ্ধান্ত আপনারই হবে।"],
+    ["A Big Calendar ব্যবহার করতে কত খরচ?", "এই পর্যায়ে কোনো মূল্যযুক্ত প্যাকেজ বা দাম প্রকাশ করা হয়নি। ভবিষ্যতে কোনো সুবিধার জন্য মূল্য নেওয়া হলে তা আগে স্পষ্টভাবে জানানো হবে।"],
+    ["A Big Calendar কি বাংলায় ব্যবহার করা যাবে?", "হ্যাঁ। সাইটের হেডারের ভাষা নিয়ন্ত্রণ থেকে বাংলা ও ইংরেজির মধ্যে বদলাতে পারবেন।"],
   ],
 } as const;
 
 const content = {
   about: {
     en: {
-      eyebrow: "ABOUT DAYWISE",
+      eyebrow: "ABOUT A BIG CALENDAR",
       title: <>Make time for<br /><i>what matters.</i></>,
-      intro: "Daywise is a planning and time-management advisor for people with meaningful goals and full lives. It is being built to bring time awareness, goal planning, everyday action, and reflection into one thoughtful process.",
+      intro: "A Big Calendar is a planning and time-management advisor for people with meaningful goals and full lives. It is being built to bring time awareness, goal planning, everyday action, and reflection into one thoughtful process.",
       label: "A calmer way to make progress",
       cards: [
         ["Start with reality", "Understand the time and responsibilities you already have before adding more to the plan."],
@@ -148,9 +148,9 @@ const content = {
       cta: "Explore the calendar",
     },
     bn: {
-      eyebrow: "DAYWISE সম্পর্কে",
+      eyebrow: "A BIG CALENDAR সম্পর্কে",
       title: <>গুরুত্বপূর্ণ কাজের<br /><i>জন্য সময় রাখুন।</i></>,
-      intro: "Daywise তৈরি হচ্ছে অর্থবহ লক্ষ্য ও ব্যস্ত জীবনের জন্য একটি পরিকল্পনা সহায়ক হিসেবে। সময় সম্পর্কে সচেতনতা, লক্ষ্য, দৈনন্দিন কাজ ও পর্যালোচনাকে একটি সহজ প্রক্রিয়ায় যুক্ত করাই এর উদ্দেশ্য।",
+      intro: "A Big Calendar তৈরি হচ্ছে অর্থবহ লক্ষ্য ও ব্যস্ত জীবনের জন্য একটি পরিকল্পনা সহায়ক হিসেবে। সময় সম্পর্কে সচেতনতা, লক্ষ্য, দৈনন্দিন কাজ ও পর্যালোচনাকে একটি সহজ প্রক্রিয়ায় যুক্ত করাই এর উদ্দেশ্য।",
       label: "অগ্রগতির আরও বাস্তব উপায়",
       cards: [
         ["বাস্তবতা দিয়ে শুরু", "পরিকল্পনায় নতুন কাজ যোগ করার আগে আপনার সময় ও দায়িত্বগুলো বুঝে নিন।"],
@@ -165,7 +165,7 @@ const content = {
     en: {
       eyebrow: "HOW IT WORKS",
       title: <>From a goal to<br /><i>a workable plan.</i></>,
-      intro: "Daywise is being designed around a repeatable loop: understand your time, choose a direction, make a realistic plan, then learn from how it went.",
+      intro: "A Big Calendar is being designed around a repeatable loop: understand your time, choose a direction, make a realistic plan, then learn from how it went.",
       steps: [
         ["01", "Understand your week", "Map fixed commitments, responsibilities, routines, and the time you can realistically use."],
         ["02", "Define a meaningful outcome", "Describe what you want to change or complete, then choose a suitable planning horizon."],
@@ -178,7 +178,7 @@ const content = {
     bn: {
       eyebrow: "যেভাবে কাজ করে",
       title: <>লক্ষ্য থেকে<br /><i>বাস্তব পরিকল্পনায়।</i></>,
-      intro: "Daywise তৈরি হচ্ছে একটি পুনরাবৃত্ত পরিকল্পনা-চক্র ঘিরে: সময় বুঝুন, দিক ঠিক করুন, বাস্তবসম্মত পরিকল্পনা করুন, তারপর অভিজ্ঞতা থেকে শিখুন।",
+      intro: "A Big Calendar তৈরি হচ্ছে একটি পুনরাবৃত্ত পরিকল্পনা-চক্র ঘিরে: সময় বুঝুন, দিক ঠিক করুন, বাস্তবসম্মত পরিকল্পনা করুন, তারপর অভিজ্ঞতা থেকে শিখুন।",
       steps: [
         ["০১", "সপ্তাহটি বুঝুন", "নির্দিষ্ট দায়িত্ব, কাজ, রুটিন ও বাস্তবে ব্যবহার করা সম্ভব এমন সময় চিহ্নিত করুন।"],
         ["০২", "অর্থবহ ফল ঠিক করুন", "কী বদলাতে বা শেষ করতে চান তা লিখুন, তারপর উপযুক্ত পরিকল্পনার সময়সীমা বেছে নিন।"],
@@ -223,11 +223,11 @@ function StoryPage({ page, locale }: { page: "about" | "how"; locale: Locale }) 
   const sectionTitle = page === "about" ? content.about[locale].label : (isBn ? "ছোট ধাপে, নিজের গতিতে." : "Small steps, at your pace.");
   return <>
     <Reveal><section className="daywise-marketing-hero">
-      <div><p className="daywise-eyebrow"><span>DAYWISE</span>{copy.eyebrow}</p><h1>{copy.title}</h1></div>
+      <div><p className="daywise-eyebrow"><span>A BIG CALENDAR</span>{copy.eyebrow}</p><h1>{copy.title}</h1></div>
       <p className="daywise-marketing-intro">{copy.intro}</p>
     </section></Reveal>
     <Reveal delay={70}><section className="daywise-marketing-body">
-      <div className="daywise-section-heading"><div><p className="daywise-eyebrow"><span>{page === "about" ? "01—03" : "01—04"}</span>{page === "about" ? (isBn ? "কেন Daywise" : "WHY DAYWISE") : (isBn ? "পরিকল্পনার ধাপ" : "THE PLANNING LOOP")}</p><h2>{sectionTitle}<i>.</i></h2></div></div>
+      <div className="daywise-section-heading"><div><p className="daywise-eyebrow"><span>{page === "about" ? "01—03" : "01—04"}</span>{page === "about" ? (isBn ? "কেন A Big Calendar" : "WHY A BIG CALENDAR") : (isBn ? "পরিকল্পনার ধাপ" : "THE PLANNING LOOP")}</p><h2>{sectionTitle}<i>.</i></h2></div></div>
       <div className={`daywise-step-grid ${page === "how" ? "daywise-step-grid-four" : ""}`}>{cards.map(([number, title, body]) => <article className="daywise-step-card" key={number}><span>{number}</span><h3>{title}</h3><p>{body}</p></article>)}</div>
       <div className="daywise-story-note"><p>{note}</p><Link className="button button-dark" href="/2027">{actionLabel}<span aria-hidden="true">↗</span></Link></div>
     </section></Reveal>
@@ -238,12 +238,12 @@ function ContactPage({ locale }: { locale: Locale }) {
   const isBn = locale === "bn";
   return <>
     <Reveal><section className="daywise-marketing-hero">
-      <div><p className="daywise-eyebrow"><span>DAYWISE</span>{isBn ? "যোগাযোগ" : "CONTACT"}</p><h1>{isBn ? <>আপনার কথা<br /><i>জানান।</i></> : <>Let’s make<br /><i>time to talk.</i></>}</h1></div>
-      <p className="daywise-marketing-intro">{isBn ? "Daywise-এর উন্নয়নে ব্যবহারকারীদের বাস্তব অভিজ্ঞতা গুরুত্বপূর্ণ। কোন পরিকল্পনার সমস্যা আপনার সময় নেয়, বা কোন সুবিধাটি আপনার কাজে আসবে—তা ভেবে দেখুন।" : "Daywise should be shaped around real planning challenges. Think about what makes it hard to use your time as you intend, or what would make a planning tool more useful to you."}</p>
+      <div><p className="daywise-eyebrow"><span>A BIG CALENDAR</span>{isBn ? "যোগাযোগ" : "CONTACT"}</p><h1>{isBn ? <>আপনার কথা<br /><i>জানান।</i></> : <>Let’s make<br /><i>time to talk.</i></>}</h1></div>
+      <p className="daywise-marketing-intro">{isBn ? "A Big Calendar-এর উন্নয়নে ব্যবহারকারীদের বাস্তব অভিজ্ঞতা গুরুত্বপূর্ণ। কোন পরিকল্পনার সমস্যা আপনার সময় নেয়, বা কোন সুবিধাটি আপনার কাজে আসবে—তা ভেবে দেখুন।" : "A Big Calendar should be shaped around real planning challenges. Think about what makes it hard to use your time as you intend, or what would make a planning tool more useful to you."}</p>
     </section></Reveal>
     <Reveal delay={70}><section className="daywise-contact-grid">
       <article><span className="daywise-section-number">01</span><div><h2>{isBn ? "ক্যালেন্ডার দিয়ে শুরু করুন" : "Start with the calendar"}</h2><p>{isBn ? "বাংলাদেশের ২০২৭ সালের মাস, দিন ও সরকারি ছুটির পাতা দেখুন।" : "Browse the Bangladesh 2027 month, day, and government holiday pages."}</p><Link className="daywise-text-link" href="/2027">{isBn ? "ক্যালেন্ডার দেখুন" : "Explore the calendar"}<span>↗</span></Link></div></article>
-      <article><span className="daywise-section-number">02</span><div><h2>{isBn ? "পরিকল্পনার পদ্ধতি জানুন" : "Learn about the approach"}</h2><p>{isBn ? "Daywise কীভাবে লক্ষ্য ও দৈনন্দিন কাজকে যুক্ত করার পরিকল্পনা করছে, তা পড়ুন।" : "Read how Daywise is designed to connect goals with everyday actions."}</p><Link className="daywise-text-link" href="/how-it-works">{isBn ? "যেভাবে কাজ করে" : "How it works"}<span>↗</span></Link></div></article>
+      <article><span className="daywise-section-number">02</span><div><h2>{isBn ? "পরিকল্পনার পদ্ধতি জানুন" : "Learn about the approach"}</h2><p>{isBn ? "A Big Calendar কীভাবে লক্ষ্য ও দৈনন্দিন কাজকে যুক্ত করার পরিকল্পনা করছে, তা পড়ুন।" : "Read how A Big Calendar is designed to connect goals with everyday actions."}</p><Link className="daywise-text-link" href="/how-it-works">{isBn ? "যেভাবে কাজ করে" : "How it works"}<span>↗</span></Link></div></article>
       <article className="daywise-contact-note"><span className="daywise-section-number">03</span><div><h2>{isBn ? "সরাসরি সহায়তা" : "Direct support"}</h2><p>{isBn ? "সরাসরি যোগাযোগের ঠিকানা এখনও প্রকাশ করা হয়নি। চালু না থাকা ইমেইল ঠিকানা দেওয়ার বদলে, যোগাযোগের মাধ্যম প্রস্তুত হলে এখানে যুক্ত করা হবে।" : "A direct support address has not been published yet. We’ll add a working contact channel here when one is ready."}</p><Link className="daywise-text-link" href="/faq">{isBn ? "সাধারণ প্রশ্ন দেখুন" : "Read the FAQs"}<span>↗</span></Link></div></article>
     </section></Reveal>
   </>;
@@ -253,8 +253,8 @@ function FaqPage({ locale }: { locale: Locale }) {
   const isBn = locale === "bn";
   return <>
     <Reveal><section className="daywise-marketing-hero daywise-marketing-hero-compact">
-      <div><p className="daywise-eyebrow"><span>DAYWISE</span>{isBn ? "সাধারণ প্রশ্ন" : "FREQUENTLY ASKED QUESTIONS"}</p><h1>{isBn ? <>জানুন, তারপর<br /><i>পরিকল্পনা করুন।</i></> : <>A few things<br /><i>to know.</i></>}</h1></div>
-      <p className="daywise-marketing-intro">{isBn ? "Daywise এখন কী দেয়, আর কোন সুবিধাগুলো তৈরি হচ্ছে—তার স্পষ্ট উত্তর এখানে।" : "Clear answers about what Daywise offers today and what is still being built."}</p>
+      <div><p className="daywise-eyebrow"><span>A BIG CALENDAR</span>{isBn ? "সাধারণ প্রশ্ন" : "FREQUENTLY ASKED QUESTIONS"}</p><h1>{isBn ? <>জানুন, তারপর<br /><i>পরিকল্পনা করুন।</i></> : <>A few things<br /><i>to know.</i></>}</h1></div>
+      <p className="daywise-marketing-intro">{isBn ? "A Big Calendar এখন কী দেয়, আর কোন সুবিধাগুলো তৈরি হচ্ছে—তার স্পষ্ট উত্তর এখানে।" : "Clear answers about what A Big Calendar offers today and what is still being built."}</p>
     </section></Reveal>
     <Reveal delay={70}><FaqAccordion items={faq[locale]} /></Reveal>
   </>;
@@ -264,7 +264,7 @@ function BlogPage({ locale }: { locale: Locale }) {
   const isBn = locale === "bn";
   return <>
     <Reveal><section className="daywise-marketing-hero daywise-marketing-hero-compact">
-      <div><p className="daywise-eyebrow"><span>DAYWISE</span>{isBn ? "পড়ুন ও ভাবুন" : "THE DAYWISE JOURNAL"}</p><h1>{isBn ? <>ভাবনার জন্য<br /><i>কিছু সময়।</i></> : <>Notes for a<br /><i>more considered week.</i></>}</h1></div>
+      <div><p className="daywise-eyebrow"><span>A BIG CALENDAR</span>{isBn ? "পড়ুন ও ভাবুন" : "THE JOURNAL"}</p><h1>{isBn ? <>ভাবনার জন্য<br /><i>কিছু সময়।</i></> : <>Notes for a<br /><i>more considered week.</i></>}</h1></div>
       <p className="daywise-marketing-intro">{isBn ? "লক্ষ্য, সময় ও বাস্তব জীবনের পরিকল্পনা নিয়ে ব্যবহারিক লেখা—কোনো দ্রুত সমাধানের প্রতিশ্রুতি নয়।" : "Practical notes on goals, time, and planning around real life—without quick-fix promises."}</p>
     </section></Reveal>
     <Reveal delay={70}><section className="daywise-blog-grid">{posts.map((post, index) => { const article = post[locale]; return <Link className="daywise-blog-card" href={`/blog/${post.slug}`} key={post.slug}><span>{String(index + 1).padStart(2, "0")} <i>·</i> {isBn ? "পরিকল্পনার নোট" : "PLANNING NOTES"}</span><h2>{article.title}</h2><p>{article.excerpt}</p><b>{isBn ? "লেখাটি পড়ুন" : "Read the article"}<i>↗</i></b></Link>; })}</section></Reveal>
@@ -284,7 +284,7 @@ export function BlogArticlePage({ slug }: { slug: string }) {
     <Header locale={locale} setLocale={setLocale} active="blog" />
     <main id="main-content"><Reveal><article className="daywise-article">
       <Link className="daywise-text-link daywise-article-back" href="/blog">{isBn ? "সব লেখা" : "All journal notes"}<span>↗</span></Link>
-      <p className="daywise-eyebrow"><span>DAYWISE</span>{isBn ? "পরিকল্পনার নোট" : "PLANNING NOTES"}</p>
+      <p className="daywise-eyebrow"><span>A BIG CALENDAR</span>{isBn ? "পরিকল্পনার নোট" : "PLANNING NOTES"}</p>
       <h1>{article.title}<i>.</i></h1>
       <p className="daywise-article-intro">{article.excerpt}</p>
       <div className="daywise-article-body">{article.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>

@@ -1,4 +1,4 @@
-# Project Context — Time Management Advisor(Daywise)
+# Project Context — A Big Calendar
 
 ## 1. Product summary
 
@@ -88,6 +88,14 @@ Provide one trusted place for tasks and plans, a calendar-oriented view, time bl
 Support daily check-ins and weekly/monthly reviews. Compare planned work with actual progress, understand why differences occurred, and propose realistic changes.
 
 Do not automatically interpret missed tasks as laziness or failure.
+
+### Planning structure and storage modes
+
+The main work surface is a large year calendar. A user can keep several big goals, set a monthly or weekly milestone under each goal, then attach dated actions to those milestones. Dates let the calendar show the same action in the relevant week and day. Not every action needs a time block.
+
+Planning should work without an account and save in the user's browser. After a user signs in, automatically merge the existing local plan with their account plan and sync future edits across devices. Keep the local copy available for offline use. Clearly show whether data is saved locally, syncing, or synced. Keep every account plan private to the authenticated user.
+
+The planning slice includes big goals, monthly or weekly milestones, and dated actions with local-first account sync. Reviews and reminders are later slices.
 
 ## 6. Methodology
 

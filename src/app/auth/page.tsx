@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
   title: "Create an Account or Sign In",
-  description: "Create a Daywise account or sign in to continue to your personal planning space.",
+  description: "Create an account for A Big Calendar or sign in to sync your locally saved goals and plans across devices.",
   path: "/auth",
   noIndex: true,
 });

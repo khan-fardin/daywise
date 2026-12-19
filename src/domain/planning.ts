@@ -27,6 +27,30 @@ export type WeeklyPlan = {
   tasks: WeeklyTask[];
 };
 
+export const LOCAL_PLAN_SCHEMA_VERSION = 2 as const;
+export type LocalPlanPeriod = "month" | "week";
+export type LocalPlanAction = { id: string; title: string; done: boolean; targetDate?: string; updatedAt?: string };
+export type LocalPlanMilestone = {
+  id: string;
+  title: string;
+  period: LocalPlanPeriod;
+  periodValue: string;
+  actions: LocalPlanAction[];
+};
+export type LocalPlanGoal = {
+  id: string;
+  title: string;
+  outcome: string;
+  horizon: string;
+  targetDate: string;
+  actions: LocalPlanAction[];
+  milestones?: LocalPlanMilestone[];
+};
+export type LocalPlanDocument = {
+  schemaVersion: typeof LOCAL_PLAN_SCHEMA_VERSION;
+  goals: LocalPlanGoal[];
+};
+
 export const DEFAULT_WEEKLY_CAPACITY = 8;
 export const MAX_WEEKLY_CAPACITY = 60;
 export const MAX_GOAL_HOURS = 40;

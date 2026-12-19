@@ -15,19 +15,19 @@ const fraunces = Fraunces({
   display: "swap",
 });
 
-const siteTitle = "Bangladesh 2027 Calendar | Daywise";
-const siteDescription = "Explore the Bangladesh 2027 government calendar by month and day, with holiday listings and practical planning guidance from Daywise.";
+const siteTitle = "Bangladesh 2027 Calendar | A Big Calendar";
+const siteDescription = "Explore the Bangladesh 2027 government calendar by month and day, with holiday listings and practical planning guidance from A Big Calendar.";
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: {
     default: siteTitle,
-    template: "%s | Daywise",
+    template: "%s | A Big Calendar",
   },
   description: siteDescription,
   openGraph: {
     type: "website",
-    siteName: "Daywise",
+    siteName: "A Big Calendar",
     locale: "en_BD",
     title: siteTitle,
     description: siteDescription,

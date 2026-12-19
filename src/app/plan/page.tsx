@@ -2,8 +2,8 @@ import LocalPlan from "@/components/planning/local-plan";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "Your Private Goal and Work Plan",
-  description: "Create long-term goals and practical next actions. Your plan stays in this browser and does not require an account.",
+  title: "Plan Goals, Milestones, and Daily Actions",
+  description: "Break a big goal into monthly or weekly milestones and dated daily actions. Save locally and sync your plan to your account.",
   path: "/plan",
   noIndex: true,
 });

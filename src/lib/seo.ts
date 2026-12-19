@@ -27,13 +27,13 @@ export function createPageMetadata({
   path: string;
   noIndex?: boolean;
 }): Metadata {
-  const shareTitle = `${title} | Daywise`;
+  const shareTitle = `${title} | A Big Calendar`;
   return {
     title: { absolute: shareTitle },
     description,
     openGraph: {
       type: "website",
-      siteName: "Daywise",
+      siteName: "A Big Calendar",
       locale: "en_BD",
       title: shareTitle,
       description,

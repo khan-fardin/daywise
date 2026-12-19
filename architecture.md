@@ -293,6 +293,17 @@ Keep provider credentials server-side. Validate all AI output against schemas. T
 
 Use the database and data-access approach already established in the repository unless there is a clear reason to change it.
 
+### Local-first planning and account sync
+
+- The no-account mode stores the user's plan in browser storage and remains usable offline.
+- After authentication, merge local goals with the account plan by stable record IDs. Keep the local copy and combine non-conflicting records automatically.
+- Save locally first, queue work while offline, and sync automatically when online. Keep the local copy as a working cache.
+- Show clear states for local save, pending sync, synced, offline, and sync failure. The sign-in flow returns to the planner so it can sync immediately.
+- Scope every server read and write to the authenticated user ID obtained from the server-side Neon Auth session. Never accept a user ID from the request body as the access boundary.
+- Track record versions or `updated_at` values so edits made on two devices can be reconciled. Preserve completed work and deletion tombstones during merges.
+
+The current planner stores a versioned plan document per authenticated account in `app_user_plans`. Route handlers derive the user ID from the Neon Auth session. Optimistic version checks detect concurrent writes; client merges combine stable IDs, retain completed actions, and preserve goal deletions as tombstones. Detailed relational history and per-record revisions remain future work.
+
 Persistence should support:
 
 - Users and preferences.
@@ -389,13 +400,14 @@ The current design is the source of truth for visual styling.
 
 1. **Repository audit:** understand the existing design, routes, components, dependencies, and persistence.
 2. **Domain foundation:** goals, milestones, tasks, planning periods, and validation.
-3. **Planning loop:** create and edit a goal, build an initial plan, and display it using the existing design.
-4. **Execution:** task inbox, prioritization, time blocks, and completion.
-5. **Measurement:** manual time logs and basic summaries.
-6. **Review:** weekly review and controlled plan adjustment.
-7. **Methodology guidance:** introduce the ten concepts in relevant workflows.
-8. **Advisor:** add AI-supported goal clarification and recommendations after deterministic rules work.
-9. **Further integrations:** calendar sync, notifications, export, and other enhancements.
+3. **Local planning loop:** create big goals, break them into monthly or weekly milestones, and add dated actions; keep the complete flow usable without an account.
+4. **Account sync:** merge local plans on sign-in, then sync changes across devices while retaining a local offline copy.
+5. **Calendar execution:** show goal dates and dated actions in month/day views; let people add or complete actions from a date page.
+6. **Execution:** task inbox, prioritization, time blocks, and completion.
+7. **Measurement:** manual time logs and basic summaries.
+8. **Review:** weekly/monthly review and controlled plan adjustment.
+9. **Methodology guidance:** introduce the ten concepts in relevant workflows.
+10. **Advisor and integrations:** add AI-supported recommendations, opt-in reminders, calendar sync, and export after deterministic planning works.
 
 Deliver each phase as a usable vertical slice. Do not implement all modules as disconnected placeholder screens.
 

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import Reveal from "@/components/site/reveal";
+import BrandLogo from "@/components/brand/brand-logo";
+import { CalendarDayPlanner, planItemsForDate, planItemsForMonth, useCalendarPlan } from "@/components/planning/calendar-plan";
 import {
   dateKey,
   daysInMonth,
@@ -53,6 +55,7 @@ const copy = {
     localNotice: "Moon-sighting date", source: "Based on the Ministry of Public Administration gazette, 5 November 2026.",
     switch: "বাংলা", week: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
     weeks: "52 weeks", annual: "A year made visible", dateCount: "days", noHolidayData: "Holiday dates not included",
+    personalPlan: "Your plan this month", noPlanItems: "No goals or actions scheduled for this month.",
   },
   bn: {
     year: "এক নজরে বছর", yearTitle: "গুরুত্বপূর্ণ কাজের জন্য সময় রাখুন।",
@@ -70,6 +73,7 @@ const copy = {
     localNotice: "চাঁদ দেখার ওপর নির্ভরশীল", source: "জনপ্রশাসন মন্ত্রণালয়ের ৫ নভেম্বর ২০২৬ তারিখের প্রজ্ঞাপন অনুযায়ী।",
     switch: "English", week: ["রবি", "সোম", "মঙ্গল", "বুধ", "বৃহ", "শুক্র", "শনি"],
     weeks: "৫২ সপ্তাহ", annual: "পুরো বছরটি সামনে", dateCount: "দিন", noHolidayData: "ছুটির তারিখ যোগ করা হয়নি",
+    personalPlan: "এই মাসের পরিকল্পনা", noPlanItems: "এই মাসের জন্য কোনো লক্ষ্য বা কাজের তারিখ নেই।",
   },
 } as const;
 
@@ -112,7 +116,7 @@ export function Header({ locale, setLocale, active }: { locale: Locale; setLocal
 
   return (
     <header className="daywise-header">
-      <Link href="/" className="daywise-brand" aria-label={locale === "bn" ? "Daywise ক্যালেন্ডার হোম" : "Daywise calendar home"}><span className="daywise-brand-mark">d.</span><span>DAYWISE<small>{locale === "bn" ? "সময়, নিজের মতো" : "TIME, WITH INTENTION"}</small></span></Link>
+      <BrandLogo className="daywise-brand" locale={locale} />
       <nav id="daywise-primary-nav" className={`daywise-nav ${menuOpen ? "is-open" : ""}`} aria-label={locale === "bn" ? "প্রধান নেভিগেশন" : "Main navigation"}>
         <Link onClick={() => setMenuOpen(false)} className={active === "months" ? "is-active" : ""} href="/2027">{locale === "bn" ? "মাস" : "Months"}</Link>
         <Link onClick={() => setMenuOpen(false)} className={active === "plan" ? "is-active" : ""} href="/plan">{locale === "bn" ? "\u0986\u09ae\u09be\u09b0 \u09aa\u09b0\u09bf\u0995\u09b2\u09cd\u09aa\u09a8\u09be" : "My plan"}</Link>
@@ -156,7 +160,7 @@ function PreviousHero({ locale }: { locale: Locale }) {
       <p className="eyebrow"><span className="eyebrow-line" />{isBn ? "ভাবনার জন্য একটু বেশি জায়গা" : "A LITTLE MORE ROOM TO THINK"}</p>
       <h1>{isBn ? <>আপনার পুরো বছর,<br /><em>চোখের সামনে।</em></> : <>Your whole<br />year, <em>in view.</em></>}</h1>
       <p className="hero-description">{isBn ? "দীর্ঘমেয়াদি লক্ষ্যকে বাস্তবসম্মত সাপ্তাহিক কাজে ভাগ করুন। পরিকল্পনাটি চোখের সামনে রাখুন, আর জীবনের পরিবর্তনের সঙ্গে মানিয়ে নিন।" : "Turn long-term goals into realistic weekly actions. Keep your plan in view, and adjust it when life changes."}</p>
-      <div className="hero-actions"><a className="button button-dark" href="#months">{isBn ? "একটি লক্ষ্য ঠিক করুন" : "Set a goal"} <span aria-hidden="true">↘</span></a><span className="hero-note">{isBn ? "বছর থেকে সপ্তাহ—বাস্তব জীবনের জন্য।" : "Plan from year to week, for real life."}</span></div>
+      <div className="hero-actions"><a className="button button-dark" href="/plan">{isBn ? "একটি লক্ষ্য ঠিক করুন" : "Set a goal"} <span aria-hidden="true">↘</span></a><span className="hero-note">{isBn ? "বছর থেকে সপ্তাহ—বাস্তব জীবনের জন্য।" : "Plan from year to week, for real life."}</span></div>
       <div className="hero-index"><span>{isBn ? "০১ / ০৩" : "01 / 03"}</span><span className="index-rule" /><span>{isBn ? "আপনার বছর, নতুনভাবে" : "THE YEAR, REFRAMED"}</span></div>
     </div>
     <div className="hero-art">
@@ -182,7 +186,7 @@ function PreviousHero({ locale }: { locale: Locale }) {
         })}</div>
         <div className="board-footer"><span>{isBn ? "বড় লক্ষ্য। ছোট ছোট পদক্ষেপ।" : "BIG GOALS. SMALL STEPS."}</span><span>{isBn ? "০১ — ১২" : "01 — 12"}</span></div>
       </div></div>
-      <div className="art-caption"><span>{isBn ? "Daywise বর্ষ পরিকল্পনা" : "THE DAYWISE YEAR PLANNER"}</span><span>{isBn ? "২০২৭ সংস্করণ" : "2027 EDITION"}</span></div>
+      <div className="art-caption"><span>{isBn ? "A Big Calendar বর্ষ পরিকল্পনা" : "THE YEAR PLANNER"}</span><span>{isBn ? "২০২৭ সংস্করণ" : "2027 EDITION"}</span></div>
       <span className="art-spark" aria-hidden="true">✳</span>
     </div>
   </section>;
@@ -235,16 +239,16 @@ function HomeSections({ locale }: { locale: Locale }) {
     ];
   return <>
     <Reveal><section className="daywise-home-intro">
-      <div><p className="daywise-eyebrow"><span>DAYWISE</span>{isBn ? "পরিকল্পনা, বাস্তব জীবনের জন্য" : "PLANNING FOR REAL LIFE"}</p>
+      <div><p className="daywise-eyebrow"><span>A BIG CALENDAR</span>{isBn ? "পরিকল্পনা, বাস্তব জীবনের জন্য" : "PLANNING FOR REAL LIFE"}</p>
         <h2>{isBn ? <>বড় লক্ষ্য।<br /><i>বাস্তবসম্মত পদক্ষেপ।</i></> : <>Big goals.<br /><i>Realistic next steps.</i></>}</h2></div>
-      <div className="daywise-home-intro-copy"><p>{isBn ? "Daywise আপনাকে সময়ের ব্যবহার বুঝতে, লক্ষ্যকে কাজে ভাঙতে এবং পরিস্থিতি বদলালে পরিকল্পনা মানিয়ে নিতে সাহায্য করার জন্য তৈরি হচ্ছে।" : "Daywise is being built to help you understand your time, turn goals into actionable steps, and adapt your plan when life changes."}</p>
+      <div className="daywise-home-intro-copy"><p>{isBn ? "A Big Calendar আপনাকে সময়ের ব্যবহার বুঝতে, লক্ষ্যকে কাজে ভাঙতে এবং পরিস্থিতি বদলালে পরিকল্পনা মানিয়ে নিতে সাহায্য করার জন্য তৈরি হচ্ছে।" : "A Big Calendar is being built to help you understand your time, turn goals into actionable steps, and adapt your plan when life changes."}</p>
         <p className="daywise-home-now">{isBn ? "এখন দেখুন: বাংলাদেশের ২০২৬ ও ২০২৭ সালের ক্যালেন্ডার এবং আপনার ব্রাউজারে ব্যক্তিগত লক্ষ্য ও কাজের পরিকল্পনা।" : "Explore Bangladesh’s 2026 and 2027 calendars, then create a private goal and action plan in your browser."}</p>
-        <Link className="daywise-text-link" href="/how-it-works">{isBn ? "আমাদের পদ্ধতি জানুন" : "See how Daywise works"}<span>↗</span></Link></div>
+        <Link className="daywise-text-link" href="/how-it-works">{isBn ? "আমাদের পদ্ধতি জানুন" : "See how A Big Calendar works"}<span>↗</span></Link></div>
     </section></Reveal>
     <Reveal delay={70}><section className="daywise-home-steps">
       <div className="daywise-section-heading"><div><p className="daywise-eyebrow"><span>01—04</span>{isBn ? "একটি নমনীয় পরিকল্পনা-চক্র" : "A FLEXIBLE PLANNING LOOP"}</p><h2>{isBn ? "এক ধাপ করে এগোন." : "One step at a time."}<i></i></h2></div></div>
       <div className="daywise-step-grid">{steps.map(([number, title, body]) => <article className="daywise-step-card" key={number}><span>{number}</span><h3>{title}</h3><p>{body}</p></article>)}</div>
-      <p className="daywise-notice">{isBn ? "সব পদ্ধতি সবার জন্য নয়। Daywise-এর লক্ষ্য হলো আপনার পরিস্থিতির সঙ্গে মানানসই একটি পরিকল্পনা তৈরি করা—প্রতিটি মুহূর্ত ভরে ফেলা নয়।" : "No single method fits everyone. The aim is a plan that respects your circumstances—not a schedule that fills every minute."}</p>
+      <p className="daywise-notice">{isBn ? "সব পদ্ধতি সবার জন্য নয়। A Big Calendar-এর লক্ষ্য হলো আপনার পরিস্থিতির সঙ্গে মানানসই একটি পরিকল্পনা তৈরি করা—প্রতিটি মুহূর্ত ভরে ফেলা নয়।" : "No single method fits everyone. The aim is a plan that respects your circumstances—not a schedule that fills every minute."}</p>
     </section></Reveal>
     <Reveal delay={100}><section className="daywise-home-cta" id="months">
       <p className="daywise-eyebrow"><span>2027</span>{isBn ? "বাংলাদেশের ক্যালেন্ডার" : "BANGLADESH CALENDAR"}</p>
@@ -257,6 +261,8 @@ function HomeSections({ locale }: { locale: Locale }) {
 
 function MonthView({ month, locale, year }: { month: number; locale: Locale; year: number }) {
   const c = copy[locale];
+  const { goals } = useCalendarPlan();
+  const monthPlanItems = planItemsForMonth(goals, year, month);
   const days = daysInMonth(month, year);
   const blanks = sundayFirstOffset(month, year);
   const monthHolidays = governmentHolidaysFor(year).filter((holiday) => Number(holiday.date.slice(5, 7)) === month + 1);
@@ -278,10 +284,11 @@ function MonthView({ month, locale, year }: { month: number; locale: Locale; yea
             const day = i + 1;
             const date = dateKey(year, month, day);
             const events = holidaysOn(date);
+            const planItems = planItemsForDate(goals, date);
             const weekday = new Date(`${date}T12:00:00Z`).getUTCDay();
             const kind = events.some((event) => event.category === "general") ? "general" : events.length ? "executive" : "";
-            return <Link className={`daywise-date-cell ${kind} ${weekday === 5 || weekday === 6 ? "weekend" : ""}`} href={calendarPath(year, month, day)} key={day} aria-label={`${formatDate(date, locale)}${events.length ? `, ${events.map((event) => locale === "bn" ? event.nameBn : event.name).join(", ")}` : ""}`}>
-              <span className="daywise-date-number">{localDigits(day, locale)}</span>{events.length ? <span className="daywise-date-mark" aria-hidden="true" /> : null}
+            return <Link className={`daywise-date-cell ${kind} ${planItems.length ? "has-plan" : ""} ${weekday === 5 || weekday === 6 ? "weekend" : ""}`} href={calendarPath(year, month, day)} key={day} aria-label={`${formatDate(date, locale)}${events.length ? `, ${events.map((event) => locale === "bn" ? event.nameBn : event.name).join(", ")}` : ""}${planItems.length ? `, ${planItems.length} ${locale === "bn" ? "টি পরিকল্পিত কাজ" : "planned items"}` : ""}`}>
+              <span className="daywise-date-number">{localDigits(day, locale)}</span>{events.length ? <span className="daywise-date-mark" aria-hidden="true" /> : null}{planItems.length ? <><span className="daywise-date-item-preview" aria-hidden="true">{planItems.slice(0, 2).map((item) => <span key={item.id}>{item.title}</span>)}</span><span className="daywise-date-task-count" aria-hidden="true">{localDigits(planItems.length, locale)}</span></> : null}
             </Link>;
           })}
         </div>
@@ -289,6 +296,7 @@ function MonthView({ month, locale, year }: { month: number; locale: Locale; yea
       </section>
       <aside className="daywise-month-aside"><p className="daywise-eyebrow">{c.official}</p>{monthHolidays.length ? <div className="daywise-holiday-list">{monthHolidays.map((holiday, i) => <Link href={calendarPath(year, month, Number(holiday.date.slice(8, 10)))} className="daywise-holiday-row" key={`${holiday.date}-${i}`}><time>{formatDate(holiday.date, locale, { weekday: "short", day: "numeric", month: "short" })}</time><strong>{locale === "bn" ? holiday.nameBn : holiday.name}</strong><HolidayBadge category={holiday.category} locale={locale} /></Link>)}</div> : <p className="daywise-muted">{hasPublishedHolidayCalendar(year) ? c.noHoliday : (locale === "bn" ? "\u098f\u0987 \u09ac\u099b\u09b0\u09c7\u09b0 \u09b8\u09b0\u0995\u09be\u09b0\u09bf \u099b\u09c1\u099f\u09bf\u09b0 \u09a4\u09a5\u09cd\u09af \u098f\u0996\u09be\u09a8\u09c7 \u09a8\u09c7\u0987" : "Government holiday dates are not included for this year.")}</p>}
         {hasPublishedHolidayCalendar(year) ? <p className="daywise-notice">{c.notice}</p> : null}
+        <section className="daywise-month-personal-plan" aria-label={c.personalPlan}><p className="daywise-eyebrow">{c.personalPlan}</p>{monthPlanItems.length ? <ul>{monthPlanItems.map((item) => <li key={item.id}><Link href={item.date ? calendarPath(year, month, Number(item.date.slice(8, 10))) : calendarPath(year, month)}><span>{item.kind === "action" ? "•" : "◇"}</span><strong>{item.title}</strong>{item.date ? <time>{formatDate(item.date, locale, { day: "numeric", month: "short" })}</time> : <small>{item.goalTitle}</small>}</Link></li>)}</ul> : <p className="daywise-muted">{c.noPlanItems}</p>}<Link className="daywise-month-plan-link" href="/plan">{locale === "bn" ? "সব লক্ষ্য দেখুন" : "Open My Plan"} ↗</Link></section>
       </aside>
     </div>
     <div className="daywise-month-pager">{isSupportedCalendarYear(previousMonthYear) ? <Link href={calendarPath(previousMonthYear, previousMonth)}>&larr; {c.previous}</Link> : <span aria-disabled="true">&larr; {c.previous}</span>}{isSupportedCalendarYear(nextMonthYear) ? <Link href={calendarPath(nextMonthYear, nextMonth)}>{c.next} &rarr;</Link> : <span aria-disabled="true">{c.next} &rarr;</span>}</div>
@@ -308,7 +316,6 @@ function DayView({ month, day, locale, year }: { month: number; day: number; loc
     : locale === "bn"
       ? "\u098f\u0987 ${year} \u09b8\u09be\u09b2\u09c7\u09b0 \u09b8\u09b0\u0995\u09be\u09b0\u09bf \u099b\u09c1\u099f\u09bf\u09b0 \u09a4\u09be\u09b2\u09bf\u0995\u09be \u098f\u0996\u09a8\u0993 \u09aa\u09cd\u09b0\u0995\u09be\u09b6\u09bf\u09a4 \u09b9\u09af\u09bc\u09a8\u09bf."
       : `The ${year} government holiday list has not been published here yet.`;
-  const sections: [string, string, string][] = [["01", c.work, c.workText], ["02", c.goals, c.goalsText], ["03", c.review, c.reviewText]];
   return <>
     <section className="daywise-day-hero">
       <p className="daywise-eyebrow"><span>{localDigits(year, locale)} / {localDigits(dateNumber, locale).toString().padStart(4, "0")}</span>{c.dayView}</p>
@@ -316,9 +323,7 @@ function DayView({ month, day, locale, year }: { month: number; day: number; loc
       <p className="daywise-day-weekday"><DisplayDate date={date} locale={locale} options={{ day: undefined, month: undefined }} /></p>
       <div className="daywise-day-chips">{events.length ? events.map((holiday, index) => <div className="daywise-day-holiday" key={`${holiday.name}-${index}`}><HolidayBadge category={holiday.category} locale={locale} /><strong>{locale === "bn" ? holiday.nameBn : holiday.name}</strong>{holiday.regional ? <small>{c.regional}</small> : null}{holiday.moonSighting ? <small>{c.localNotice}</small> : null}</div>) : <p>{noHolidayMessage}</p>}</div>
     </section>
-    <section className="daywise-day-sections">
-      {sections.map(([number, title, description]) => <article className="daywise-day-section" key={number}><span className="daywise-section-number">{number}</span><div><h2>{title}</h2><p>{description}</p><span className="daywise-coming">{c.coming}</span></div><span className="daywise-section-plus">＋</span></article>)}
-    </section>
+    <CalendarDayPlanner date={date} locale={locale} />
     <p className="daywise-planning-link"><Link className="daywise-text-link" href="/plan">{locale === "bn" ? "দীর্ঘমেয়াদি লক্ষ্য ও পরবর্তী কাজের পরিকল্পনা করুন" : "Plan a long-term goal and its next action"}<span aria-hidden="true">↗</span></Link></p>
     <div className="daywise-month-pager">{isSupportedCalendarYear(previousDate.getUTCFullYear()) ? <Link href={toPath(previousDate)}>&larr; {c.previous}</Link> : <span aria-disabled="true">&larr; {c.previous}</span>}<Link href={calendarPath(year, month)}>{c.monthView} &#8599;</Link>{isSupportedCalendarYear(nextDate.getUTCFullYear()) ? <Link href={toPath(nextDate)}>{c.next} &rarr;</Link> : <span aria-disabled="true">{c.next} &rarr;</span>}</div>
   </>;
@@ -340,7 +345,7 @@ export function SiteFooter({ locale, year = 2027 }: { locale: Locale; year?: num
     : year === 2027
       ? c.source
       : (locale === "bn" ? "ক্যালেন্ডারের তারিখ দেখানো হয়েছে; সরকারি ছুটির তারিখ এখানে অন্তর্ভুক্ত করা হয়নি।" : "Calendar dates shown; government holidays are not included for this year.");
-  return <footer className="daywise-footer"><Link href="/">DAYWISE <span>·</span> {localDigits(year, locale)}</Link><p>{source}</p><span>{locale === "bn" ? "দিন ধরে এগিয়ে চলুন" : "PLAN ONE DAY AT A TIME"}</span></footer>;
+  return <footer className="daywise-footer"><div className="daywise-footer-brand"><BrandLogo className="abc-footer-logo" locale={locale} /><span>· {localDigits(year, locale)}</span></div><p>{source}</p><span>{locale === "bn" ? "দিন ধরে এগিয়ে চলুন" : "PLAN ONE DAY AT A TIME"}</span></footer>;
 }
 
 export default function CalendarApp({ view }: { view: CalendarView }) {
